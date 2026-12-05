@@ -381,9 +381,6 @@ export default function CitizenDashboardPage() {
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#17365D]">
                 Citizen Dashboard
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-[#4A5B6E]">
-                View and manage the civic issues you have reported.
-              </p>
             </div>
 
             <Link
