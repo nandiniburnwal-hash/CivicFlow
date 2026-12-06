@@ -415,7 +415,7 @@ export default function RegisterPage() {
                   href="/login"
                   className="font-semibold text-[#17365D] hover:underline"
                 >
-                  Log In
+                  Login
                 </Link>
               </p>
               <Link

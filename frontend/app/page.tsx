@@ -4,7 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   Landmark,
-  LogIn,
+  Users,
+  ShieldCheck,
   UserPlus,
   ArrowRight,
   FileText,
@@ -143,11 +144,11 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col justify-center">
-        <div className="mx-auto max-w-6xl w-full px-4 py-4 sm:px-6 lg:px-8 lg:py-3 space-y-3.5 lg:space-y-4">
+        <div className="mx-auto max-w-6xl w-full px-4 py-4 sm:px-6 lg:px-8 lg:py-4 space-y-4">
           {/* Welcome Section */}
           <section
             id="about-civicflow"
-            className="bg-[#FFFFFF] border border-[#D5DCE4] border-l-4 border-l-[#17365D] rounded-sm shadow-[0_1px_2px_rgba(23,54,93,0.06)] px-5 py-3.5 lg:px-6 lg:py-4"
+            className="bg-[#FFFFFF] border border-[#D5DCE4] border-l-4 border-l-[#17365D] rounded-sm shadow-[0_1px_2px_rgba(23,54,93,0.06)] px-5 py-4 lg:px-6 lg:py-4"
           >
             <div className="flex items-center gap-2 mb-1">
               <span
@@ -155,7 +156,7 @@ export default function Home() {
                 aria-hidden="true"
               />
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#17365D]">
-                Citizen Service Access
+                CivicFlow Portal Access
               </span>
             </div>
 
@@ -163,83 +164,78 @@ export default function Home() {
               Welcome to CivicFlow
             </h1>
 
-            <p className="mt-0.5 text-sm sm:text-base font-semibold text-[#287A48]">
+            <p className="mt-1 text-sm sm:text-base font-semibold text-[#287A48]">
               Your Voice. Your Community. Better Civic Services.
-            </p>
-
-            <p className="mt-1.5 text-sm text-[#25364A] leading-relaxed max-w-4xl">
-              CivicFlow provides a simple digital platform for citizens to report
-              civic issues, monitor complaint progress and stay informed about
-              their resolution.
             </p>
           </section>
 
-          {/* Two Primary Access Panels */}
+          {/* Two Primary Portal Options */}
           <section
-            aria-label="Citizen access options"
+            aria-label="Portal entry options"
             className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5"
           >
-            {/* Option A – Existing Citizen */}
-            <div className="bg-[#FFFFFF] border border-[#D5DCE4] border-t-4 border-t-[#17365D] rounded-sm shadow-[0_1px_2px_rgba(23,54,93,0.06)] p-4 lg:p-5 flex flex-col justify-between gap-3">
+            {/* Portal 1: Citizen Portal */}
+            <div className="bg-[#FFFFFF] border border-[#D5DCE4] border-t-4 border-t-[#287A48] rounded-sm shadow-[0_1px_2px_rgba(23,54,93,0.06)] p-5 flex flex-col justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#EDF2F7] border border-[#D5DCE4] text-[#17365D]">
-                  <LogIn className="h-5 w-5" aria-hidden="true" />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-[#EAF4EE] border border-[#C5E0CE] text-[#287A48]">
+                  <Users className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
                   <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#4A5B6E]">
-                    Registered Users
+                    Public Services
                   </span>
                   <h2 className="text-lg font-bold text-[#17365D] leading-snug">
-                    Existing Citizen
+                    Citizen Portal
                   </h2>
-                  <p className="mt-1 text-sm text-[#25364A] leading-snug">
-                    Access your account and track your reported issues.
+                  <p className="mt-1.5 text-sm text-[#25364A] leading-relaxed">
+                    Access citizen services, report civic issues, and track your
+                    complaints.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#E6ECF2] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="pt-3 border-t border-[#E6ECF2] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span className="text-xs text-[#4A5B6E]">
-                  Sign in with your registered email
-                </span>
-                <Link
-                  href="/login"
-                  className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#17365D] px-4 py-2 text-sm font-semibold text-[#FFFFFF] hover:bg-[#102845] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17365D] focus-visible:ring-offset-2 transition-colors shrink-0"
-                >
-                  <span>Citizen Login</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Option B – New Citizen */}
-            <div className="bg-[#FFFFFF] border border-[#D5DCE4] border-t-4 border-t-[#287A48] rounded-sm shadow-[0_1px_2px_rgba(23,54,93,0.06)] p-4 lg:p-5 flex flex-col justify-between gap-3">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#EAF4EE] border border-[#C5E0CE] text-[#287A48]">
-                  <UserPlus className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#4A5B6E]">
-                    First-Time Users
-                  </span>
-                  <h2 className="text-lg font-bold text-[#17365D] leading-snug">
-                    New Citizen
-                  </h2>
-                  <p className="mt-1 text-sm text-[#25364A] leading-snug">
-                    Create an account to report and track civic issues.
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-[#E6ECF2] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-xs text-[#4A5B6E]">
-                  Quick registration for citizens
+                  Register or sign in to your citizen account
                 </span>
                 <Link
                   href="/register"
                   className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#287A48] px-4 py-2 text-sm font-semibold text-[#FFFFFF] hover:bg-[#1F6139] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#287A48] focus-visible:ring-offset-2 transition-colors shrink-0"
                 >
-                  <span>Citizen Registration</span>
+                  <span>Enter Citizen Portal</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Portal 2: Official Portal */}
+            <div className="bg-[#FFFFFF] border border-[#D5DCE4] border-t-4 border-t-[#17365D] rounded-sm shadow-[0_1px_2px_rgba(23,54,93,0.06)] p-5 flex flex-col justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-[#EDF2F7] border border-[#D5DCE4] text-[#17365D]">
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#4A5B6E]">
+                    Authorized Personnel
+                  </span>
+                  <h2 className="text-lg font-bold text-[#17365D] leading-snug">
+                    Official Portal
+                  </h2>
+                  <p className="mt-1.5 text-sm text-[#25364A] leading-relaxed">
+                    Authorized access for administrators and municipal officers.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[#E6ECF2] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span className="text-xs text-[#4A5B6E]">
+                  For Admin and Officer accounts only
+                </span>
+                <Link
+                  href="/login?portal=official"
+                  className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#17365D] px-4 py-2 text-sm font-semibold text-[#FFFFFF] hover:bg-[#102845] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17365D] focus-visible:ring-offset-2 transition-colors shrink-0"
+                >
+                  <span>Official Login</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -253,7 +249,7 @@ export default function Home() {
             className="bg-[#FFFFFF] border border-[#D5DCE4] rounded-sm shadow-[0_1px_2px_rgba(23,54,93,0.06)] overflow-hidden"
           >
             {/* 4-Step Process */}
-            <div className="px-5 py-3 lg:py-3.5 border-b border-[#D5DCE4]">
+            <div className="px-5 py-3.5 border-b border-[#D5DCE4]">
               <div className="flex items-center gap-2 mb-2.5">
                 <span
                   className="inline-block h-3.5 w-1 bg-[#E9A23B]"

@@ -141,11 +141,6 @@ export default function ReportIssuePage() {
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#17365D]">
               Report a Civic Issue
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-[#4A5B6E] leading-relaxed">
-              Provide the details of the civic problem you would like to report.
-              Your submission will be reviewed and assigned to the concerned
-              officer.
-            </p>
           </section>
 
           {/* Success State */}

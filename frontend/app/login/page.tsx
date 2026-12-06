@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Landmark,
   ArrowLeft,
   LogIn,
+  ShieldCheck,
   Eye,
   EyeOff,
   AlertCircle,
@@ -14,8 +15,11 @@ import {
 import { ToastNotification } from '@/components/ToastNotification';
 import { API_BASE_URL } from '@/lib/api';
 
-export default function LoginPage() {
+function LoginPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isOfficialPortal = searchParams.get('portal') === 'official';
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -81,11 +85,22 @@ export default function LoginPage() {
         return;
       }
 
-      localStorage.setItem('access_token', data.access_token);
-
       const payload = JSON.parse(atob(data.access_token.split('.')[1]));
-
       const role = payload.role;
+
+      // Enforce official-only entry when signing in via Official Login
+      if (isOfficialPortal && role !== 'ADMIN' && role !== 'OFFICER') {
+        localStorage.removeItem('access_token');
+        setToast({
+          title: 'Official Access Only',
+          message:
+            'This portal is restricted to Administrator and Officer accounts. Please use Citizen Login.',
+          type: 'error',
+        });
+        return;
+      }
+
+      localStorage.setItem('access_token', data.access_token);
 
       setToast({
         title: 'Login Successful',
@@ -148,7 +163,9 @@ export default function LoginPage() {
                 CivicFlow
               </div>
               <p className="text-xs font-medium text-[#4A5B6E] leading-tight">
-                Citizen Grievance Management Portal
+                {isOfficialPortal
+                  ? 'Official Administration & Officer Portal'
+                  : 'Citizen Grievance Management Portal'}
               </p>
             </div>
           </Link>
@@ -176,15 +193,18 @@ export default function LoginPage() {
                   aria-hidden="true"
                 />
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#17365D]">
-                  Citizen Account Access
+                  {isOfficialPortal
+                    ? 'Authorized Official Access'
+                    : 'Citizen Account Access'}
                 </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#17365D]">
-                Citizen Login
+                {isOfficialPortal ? 'Official Login' : 'Citizen Login'}
               </h1>
               <p className="mt-1 text-xs sm:text-sm text-[#4A5B6E] leading-snug">
-                Sign in to access your account and track your reported civic
-                issues.
+                {isOfficialPortal
+                  ? 'Intended exclusively for authorized Administrators (ADMIN) and Municipal Officers (OFFICER).'
+                  : 'Sign in to access your account and track your reported civic issues.'}
               </p>
             </div>
 
@@ -209,7 +229,11 @@ export default function LoginPage() {
                     setEmail(e.target.value);
                     setFieldErrors((prev) => ({ ...prev, email: undefined }));
                   }}
-                  placeholder="citizen@example.com"
+                  placeholder={
+                    isOfficialPortal
+                      ? 'official@example.com'
+                      : 'citizen@example.com'
+                  }
                   aria-invalid={Boolean(fieldErrors.email)}
                   className={`w-full rounded-sm border ${
                     fieldErrors.email
@@ -219,7 +243,10 @@ export default function LoginPage() {
                 />
                 {fieldErrors.email && (
                   <p className="mt-1.5 flex items-center gap-1 text-xs text-[#B91C1C]">
-                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <AlertCircle
+                      className="h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>{fieldErrors.email}</span>
                   </p>
                 )}
@@ -271,7 +298,10 @@ export default function LoginPage() {
                 </div>
                 {fieldErrors.password && (
                   <p className="mt-1.5 flex items-center gap-1 text-xs text-[#B91C1C]">
-                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <AlertCircle
+                      className="h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>{fieldErrors.password}</span>
                   </p>
                 )}
@@ -283,22 +313,44 @@ export default function LoginPage() {
                 disabled={isSubmitting}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-[#17365D] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#102845] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17365D] focus-visible:ring-offset-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                <span>{isSubmitting ? 'Signing in...' : 'Login'}</span>
+                {isOfficialPortal ? (
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                )}
+                <span>
+                  {isSubmitting
+                    ? 'Signing in...'
+                    : isOfficialPortal
+                      ? 'Official Login'
+                      : 'Login'}
+                </span>
               </button>
             </form>
 
             {/* Panel Footer Links */}
             <div className="bg-[#F8FAFC] px-6 py-3.5 border-t border-[#E6ECF2] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-              <p className="text-[#25364A]">
-                New to CivicFlow?{' '}
-                <Link
-                  href="/register"
-                  className="font-semibold text-[#287A48] hover:underline"
-                >
-                  Create an account.
-                </Link>
-              </p>
+              {isOfficialPortal ? (
+                <p className="text-[#25364A]">
+                  Citizen user?{' '}
+                  <Link
+                    href="/login"
+                    className="font-semibold text-[#287A48] hover:underline"
+                  >
+                    Citizen Login
+                  </Link>
+                </p>
+              ) : (
+                <p className="text-[#25364A]">
+                  New to CivicFlow?{' '}
+                  <Link
+                    href="/register"
+                    className="font-semibold text-[#287A48] hover:underline"
+                  >
+                    Create an account.
+                  </Link>
+                </p>
+              )}
               <Link
                 href="/"
                 className="font-medium text-[#17365D] hover:underline"
@@ -337,5 +389,19 @@ export default function LoginPage() {
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-[#F3F5F7] text-[#17365D] text-sm font-medium">
+          Loading login portal...
+        </div>
+      }
+    >
+      <LoginPageContent />
+    </Suspense>
   );
 }
