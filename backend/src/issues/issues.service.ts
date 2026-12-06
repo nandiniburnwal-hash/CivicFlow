@@ -212,6 +212,12 @@ export class IssuesService {
         });
 
         if (!issue) throw new NotFoundException("Issue Not Found");
+        // An issue cannot be marked as ASSIGNED without an officer
+        if (data.status === 'ASSIGNED' && !issue.assignedToId) {
+            throw new BadRequestException(
+                "Assign an officer before marking this issue as assigned."
+            );
+        }
 
         //Check whether the user logging is admin or an officer or not
         if (currentUser.role !== 'ADMIN' && currentUser.role !== 'OFFICER') throw new ForbiddenException("Only admins and officers are allowed to update issue status");
